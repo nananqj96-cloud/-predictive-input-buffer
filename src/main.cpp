@@ -68,7 +68,11 @@
 using namespace geode::prelude;
 
 namespace {
-    constexpr int HOOK_PRIORITY = -1000000;
+    // v3.4.2: run hooks FIRST so this mod always gets a chance to process inputs
+    // even when another mod hooks the same methods and doesn't call the original.
+    // Previously -1000000 (last) meant any mod that hooked handleButton/processCommands
+    // and skipped the original call silently killed the entire input buffer.
+    constexpr int HOOK_PRIORITY = 1000000;
     constexpr float TICK = 0.25f;
     constexpr size_t PANEL_LINES = 8;
     constexpr int SPIDER_LAND = 12;  // v2.15: ticks on a surface after a spider input = safe
